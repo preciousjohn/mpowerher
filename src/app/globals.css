@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FFFDF7;
+  --color-foreground: #1A1A2E;
+  --color-surface: #FFFFFF;
+  --color-accent: #520404;
+  --color-accent-light: #FFEDBD;
+  --color-accent-dark: #3A0202;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-heading: #520404;
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-playfair);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Kill ALL default purple/blue focus rings globally */
+*:focus {
+  outline-color: #520404 !important;
+}
+
+*:focus-visible {
+  outline-color: #520404 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+  outline-color: #520404 !important;
+  --tw-ring-color: #520404 !important;
+  border-color: #520404 !important;
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(2); }
+}
+
+@keyframes logo-breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Hero data-point dot hover */
+.dot:hover {
+  transform: translateY(-12px) scale(1.2);
+  opacity: 1 !important;
+  filter: brightness(0.82) saturate(1.6);
+}
+
+/* Gentle float animation for dots */
+@keyframes float-a {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.dot-float-a { animation: float-a 5s ease-in-out infinite; }
+.dot-float-b { animation: float-b 7s ease-in-out infinite; }
+.dot-float-c { animation: float-c 6s ease-in-out infinite; }
